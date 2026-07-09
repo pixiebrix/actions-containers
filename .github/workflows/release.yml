@@ -39,11 +39,17 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
-      # ADDED: Match base container version
+      # ADDED: Tag the image with the pinned Playwright version so it matches the
+      # monorepo's @playwright/test. Derived from the `install` line since the base
+      # image is now plain Node (no mcr.microsoft.com/playwright FROM to grep).
       - name: Extract Playwright version
         id: dockerfile
         run: |
-          VERSION=$(grep -oP 'mcr\.microsoft\.com/playwright:v\K[0-9]+\.[0-9]+\.[0-9]+' Dockerfile)
+          VERSION=$(grep -oP '@playwright/test@\K[0-9]+\.[0-9]+\.[0-9]+' Dockerfile)
+          if [ -z "$VERSION" ]; then
+            echo "Could not extract Playwright version from Dockerfile" >&2
+            exit 1
+          fi
           echo "version=$VERSION" >> $GITHUB_OUTPUT
 
       # This step uses [docker/metadata-action](https://github.com/docker/metadata-action#about) to extract tags and labels that will be applied to the specified image. The `id` "meta" allows the output of this step to be referenced in a subsequent step. The `images` value provides the base name for the tags and labels.
