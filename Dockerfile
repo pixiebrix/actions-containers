@@ -12,3 +12,6 @@ RUN apt-get update && \
     apt-get install -y libxmlsec1 libxmlsec1-dev libxml2 pkg-config lsb-release python3-pip && \
     rm -rf /var/lib/apt/lists/*
 USER 1001
+
+# Pin the generic monospace font so visual-regression screenshots stay stable
+COPY fonts-local.conf /etc/fonts/local.conf
