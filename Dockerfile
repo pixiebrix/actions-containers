@@ -13,5 +13,5 @@ RUN apt-get update && \
     rm -rf /var/lib/apt/lists/*
 USER 1001
 
-# Pin the generic monospace font so visual-regression screenshots stay stable
+# Why: see fonts-local.conf
 COPY fonts-local.conf /etc/fonts/local.conf
